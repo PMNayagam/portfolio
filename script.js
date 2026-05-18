@@ -9,6 +9,7 @@ const THEMES     = ['blue', 'dark', 'warm', 'green'];
 const LAYOUTS    = ['split', 'centered', 'left', 'cards'];
 const ANIMATIONS = ['fade', 'slide', 'scale', 'typewriter'];
 const PATTERNS   = ['dots', 'grid', 'gradient', 'solid'];
+const DESIGN_KEY = 'portfolio_design';
 
 const FONTS = {
   modern: {
@@ -29,29 +30,56 @@ function pick(arr) {
   return arr[Math.floor(Math.random() * arr.length)];
 }
 
-function applyDesign() {
-  const theme     = pick(THEMES);
-  const layout    = pick(LAYOUTS);
-  const animation = pick(ANIMATIONS);
-  const pattern   = pick(PATTERNS);
-  const fontKey   = pick(Object.keys(FONTS));
-  const fonts     = FONTS[fontKey];
+function saveDesign(config) {
+  try { localStorage.setItem(DESIGN_KEY, JSON.stringify(config)); } catch (_) {}
+}
 
-  const html = document.documentElement;
+function applyDesignConfig({ theme, layout, animation, pattern, fontKey }) {
+  const fonts = FONTS[fontKey] || FONTS.modern;
+  const html  = document.documentElement;
   html.setAttribute('data-theme',     theme);
   html.setAttribute('data-layout',    layout);
   html.setAttribute('data-animation', animation);
   html.setAttribute('data-pattern',   pattern);
   html.style.setProperty('--font-body',    fonts.body);
   html.style.setProperty('--font-heading', fonts.heading);
-
-  // Expose for debugging
   window.__design = { theme, layout, animation, pattern, fontKey };
   return animation;
 }
 
+function applyDesign() {
+  const config = {
+    theme:     pick(THEMES),
+    layout:    pick(LAYOUTS),
+    animation: pick(ANIMATIONS),
+    pattern:   pick(PATTERNS),
+    fontKey:   pick(Object.keys(FONTS)),
+  };
+  saveDesign(config);
+  return applyDesignConfig(config);
+}
+
+function loadDesign() {
+  try {
+    const saved = localStorage.getItem(DESIGN_KEY);
+    if (saved) {
+      const c = JSON.parse(saved);
+      if (
+        THEMES.includes(c.theme) &&
+        LAYOUTS.includes(c.layout) &&
+        ANIMATIONS.includes(c.animation) &&
+        PATTERNS.includes(c.pattern) &&
+        c.fontKey in FONTS
+      ) {
+        return applyDesignConfig(c);
+      }
+    }
+  } catch (_) {}
+  return applyDesign();
+}
+
 // Apply immediately — before DOMContentLoaded to avoid FOUC
-const chosenAnimation = applyDesign();
+const chosenAnimation = loadDesign();
 
 
 // ── 2. Scroll Reveal ────────────────────────────────────────────────────
