@@ -634,6 +634,14 @@ header {
 [data-theme="blue"] .live-badge,
 [data-theme="dark"] .live-badge { color: #4ade80; }
 
+.soon-badge {
+  border-color: rgba(245, 158, 11, 0.5);
+  background: rgba(245, 158, 11, 0.12);
+  color: #b45309;
+}
+[data-theme="blue"] .soon-badge,
+[data-theme="dark"] .soon-badge { color: #fbbf24; }
+
 .live-dot {
   width: 7px; height: 7px;
   border-radius: 50%;
