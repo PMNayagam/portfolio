@@ -95,7 +95,7 @@
             </div>
             <div class="stat">
               <strong>3</strong>
-              <span>AI Projects</span>
+              <span>Live AI Products</span>
             </div>
             <div class="stat">
               <strong>5</strong>
@@ -190,6 +190,101 @@
     <section id="projects" class="section section-tinted" aria-labelledby="projects-title">
       <div class="container">
         <h2 id="projects-title" class="section-title animate-el">Featured AI Projects</h2>
+
+        <!-- Live products (hosted on Vercel) -->
+        <div class="subsection-head animate-el">
+          <h3 class="subsection-title">Live Products</h3>
+          <p class="subsection-sub">Shipped and running in production. Click through and try them.</p>
+        </div>
+        <div class="live-grid">
+
+          <!-- potholes.ai -->
+          <article class="project-card live-card animate-el">
+            <div class="live-card-head">
+              <div class="card-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M20.5 3l-.16.03L15 5.1 9 3 3.36 4.9c-.21.07-.36.25-.36.48V20.5c0 .28.22.5.5.5l.16-.03L9 18.9l6 2.1 5.64-1.9c.21-.07.36-.25.36-.48V3.5c0-.28-.22-.5-.5-.5zM15 19l-6-2.11V5l6 2.11V19z"/>
+                </svg>
+              </div>
+              <span class="live-badge"><span class="live-dot" aria-hidden="true"></span>Live pilot</span>
+            </div>
+            <h3>potholes.ai</h3>
+            <p class="live-tagline">A crowd-sourced pothole map for Tamil Nadu. Phones detect potholes automatically while people drive, and a public map shows officials, the media and residents the same picture.</p>
+            <ul class="live-points">
+              <li><strong>Problem:</strong> pothole reporting is manual and patchy, so nobody shares a reliable view of road condition.</li>
+              <li><strong>Solution:</strong> an Android background service flags dip-then-rebound jolts. A PostGIS pipeline snaps them to OSM roads, filters out speed breakers, and confirms a pothole only when several different phones agree.</li>
+              <li><strong>Privacy by design:</strong> no routes or raw sensor data leave the phone. The first and last 300&nbsp;m of every trip are discarded.</li>
+              <li><strong>Status:</strong> working end to end (app &rarr; API &rarr; database &rarr; public map), with on-road testing in Chennai, Chengalpattu and Kanchipuram.</li>
+            </ul>
+            <p class="live-role"><strong>My role:</strong> product owner and builder. I defined the problem, the privacy model and the confirmation rules, then built and deployed the full stack.</p>
+            <footer class="card-tags">
+              <span>Kotlin</span><span>FastAPI</span><span>Supabase + PostGIS</span><span>React</span><span>MapLibre</span><span>OpenStreetMap</span>
+            </footer>
+            <div class="live-actions">
+              <a class="btn btn-primary btn-sm" href="https://potholes-ai.vercel.app/" target="_blank" rel="noopener noreferrer">Open live map &#8599;</a>
+            </div>
+          </article>
+
+          <!-- Career Cupid -->
+          <article class="project-card live-card animate-el">
+            <div class="live-card-head">
+              <div class="card-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+              </div>
+              <span class="live-badge"><span class="live-dot" aria-hidden="true"></span>Live</span>
+            </div>
+            <h3>Career Cupid</h3>
+            <p class="live-tagline">An AI resume tailoring workflow built on Claude Code. You paste a job description and get back a truthful, ATS-friendly resume for that role, exported as a PDF, plus a list of what to prepare for the interview.</p>
+            <ul class="live-points">
+              <li><strong>Problem:</strong> tailoring every resume is slow, generic ones get filtered out by ATS, and rushed rewrites overstate experience.</li>
+              <li><strong>Solution:</strong> a custom <code>tailor-resume</code> agent skill. It parses the JD, maps its keywords to real experience, builds an ATS-safe layout, and exports DOCX and PDF.</li>
+              <li><strong>Honesty guardrails:</strong> it never invents employers, metrics or skills. Anything new or stretched is listed as an interview-prep item.</li>
+              <li><strong>Impact:</strong> 30+ role-specific resumes and cover letters across PM, AI, logistics, healthcare and SaaS roles, with support for multiple candidates.</li>
+            </ul>
+            <footer class="card-tags">
+              <span>Claude Code</span><span>Agent Skills</span><span>LLM Guardrails</span><span>PowerShell + Word COM</span>
+            </footer>
+            <div class="live-actions">
+              <a class="btn btn-primary btn-sm" href="https://career-cupid.vercel.app/" target="_blank" rel="noopener noreferrer">Open live app &#8599;</a>
+            </div>
+          </article>
+
+          <!-- InstantUnits -->
+          <article class="project-card live-card animate-el">
+            <div class="live-card-head">
+              <div class="card-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M3 17v2h6v-2H3zM3 5v2h10V5H3zm10 16v-2h8v-2h-8v-2h-2v6h2zM7 9v2H3v2h4v2h2V9H7zm14 4v-2H11v2h10zm-6-4h2V7h4V5h-4V3h-2v6z"/>
+                </svg>
+              </div>
+              <span class="live-badge"><span class="live-dot" aria-hidden="true"></span>Live</span>
+            </div>
+            <h3>InstantUnits</h3>
+            <p class="live-tagline">A unit converter with no submit button. You drag one slider or type a number, and every related unit updates live. It's built to be used one-handed on a phone.</p>
+            <ul class="live-points">
+              <li><strong>Problem:</strong> when someone asks for a conversion on the spot, the moment is gone by the time you've Googled it. Students mix up conversion factors the same way.</li>
+              <li><strong>Solution:</strong> 7 categories, including South Asian units (cent, lakh/crore). An exponential slider with no fixed maximum, and any unit can be the input.</li>
+              <li><strong>Delight:</strong> "Size you can picture" captions compare values with real objects (a banana, a tennis court, an Olympic pool).</li>
+              <li><strong>Quality:</strong> standard constants are checked by a Vitest suite. It runs entirely in the browser with no backend or accounts.</li>
+            </ul>
+            <p class="live-role"><strong>My role:</strong> product owner. I defined the users, scope, slider mechanic and accuracy rules, then built it with Claude Code.</p>
+            <footer class="card-tags">
+              <span>Next.js</span><span>TypeScript</span><span>Tailwind</span><span>Vitest</span>
+            </footer>
+            <div class="live-actions">
+              <a class="btn btn-primary btn-sm" href="https://instant-units.vercel.app/" target="_blank" rel="noopener noreferrer">Open live app &#8599;</a>
+              <a class="btn btn-ghost btn-sm" href="https://github.com/PMNayagam/instant-units" target="_blank" rel="noopener noreferrer">View code</a>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- Earlier AI work -->
+        <div class="subsection-head animate-el">
+          <h3 class="subsection-title">More AI Work</h3>
+        </div>
         <div class="projects-grid">
 
           <article class="project-card animate-el">
@@ -272,6 +367,8 @@
               <li>Voice AI</li>
               <li>Conversational AI</li>
               <li>Prompt Engineering</li>
+              <li>Claude Code &amp; Agent Skills</li>
+              <li>AI-Assisted Prototyping</li>
             </ul>
           </div>
 
