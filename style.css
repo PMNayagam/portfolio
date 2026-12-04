@@ -609,6 +609,17 @@ header {
 
 .live-card { gap: 0.85rem; }
 
+/* Beta + Coming Soon share one row */
+.split-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 1.4rem;
+  margin: 3rem 0;
+  align-items: stretch;
+}
+.split-col { display: flex; flex-direction: column; }
+.split-col > .project-card { flex: 1; }
+
 .live-card-head {
   display: flex;
   align-items: center;
